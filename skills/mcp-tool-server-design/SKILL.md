@@ -10,6 +10,8 @@ maturity: core
 
 Expose useful domain capability to AI clients through MCP without duplicating business truth, leaking internal authority, or forcing the model to infer hidden rules.
 
+**Implementation reference:** [MCP engineering standard](../../docs/MCP-ENGINEERING-STANDARD.md), [adoption and audit template](../../starter/templates/mcp-adoption-audit.md), [synthetic example](../../starter/mcp/README.md). Read the reference when implementing or auditing a server boundary; the short skill is the operating entry point.
+
 ## Use when
 
 - creating an MCP server;
