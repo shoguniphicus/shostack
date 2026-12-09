@@ -73,7 +73,8 @@ The second deep dive sharpened the recurring loop into:
 | Skill | Maturity | What it captures |
 |---|---|---|
 | [October CMS / Laravel plugin systems](skills/octobercms-laravel-plugin-systems/SKILL.md) | repeated | Domain plugins, services, transactions, versions and state machines |
-| [MCP tool-server design](skills/mcp-tool-server-design/SKILL.md) | core | Permission-bounded AI capability surfaces over domain truth |
+| [MCP tool-server design](skills/mcp-tool-server-design/SKILL.md) | core | Permission-bounded, self-describing capability contracts, official references and actionable errors |
+| [MCP tool discovery](skills/mcp-tool-discovery/SKILL.md) | candidate | Live catalogue discovery, scoped resource resolution, safe tool selection and recovery |
 | [Python FastAPI / Pydantic agent systems](skills/python-fastapi-pydantic-agent-systems/SKILL.md) | repeated | Typed shared cores exposed through API, CLI and agent surfaces |
 | [Next.js operator dashboards](skills/nextjs-operator-dashboards/SKILL.md) | candidate | Responsive operational UI over expensive or partially fresh data |
 | [Environment fidelity & local automation](skills/environment-fidelity-local-automation/SKILL.md) | core | Run, test and guard work where it actually executes |
