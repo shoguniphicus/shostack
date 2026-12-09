@@ -29,7 +29,7 @@ Build systems that AI agents can operate without receiving excessive authority o
 3. Use stable schemas, enums, IDs and bounded result sizes.
 4. Keep domain policy in services/config, not in prompt prose alone.
 5. Make permissions and scopes explicit.
-6. Provide reference docs/examples/error semantics.
+6. Provide self-describing tool schemas derived from executable validation, official operation-level documentation links and field-specific error semantics. Use [MCP tool-server design](../mcp-tool-server-design/SKILL.md) and [MCP tool discovery](../mcp-tool-discovery/SKILL.md) for MCP boundaries.
 7. Make retries idempotent where actions can repeat.
 8. Log consequential actions and skipped/blocked decisions.
 9. Separate machine workspace/memory from canonical domain truth.
@@ -43,7 +43,7 @@ Build systems that AI agents can operate without receiving excessive authority o
 
 ## Verification
 
-A fresh agent can use the surface correctly from its docs/schema without privileged tribal knowledge, and cannot reach unrelated capabilities.
+A fresh agent can discover and use the live surface correctly from its tool descriptions, schemas and official references without a private repository or privileged tribal knowledge. It can distinguish bad inputs from authorization failures, independently recover when safe, verify the effect, and cannot reach unrelated capabilities.
 
 ## Anti-patterns
 

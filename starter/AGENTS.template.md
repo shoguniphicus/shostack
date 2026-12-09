@@ -16,6 +16,13 @@ Adapt these rules to your repository. Existing project instructions, data owners
 6. **Verify:** execute the relevant path and an important failure case; log command and result.
 7. **Handoff:** report exact commit, merge, deployed state if actually checked, and remaining risks.
 
+## MCP and external tool boundaries (when applicable)
+- Expose intent-oriented operations over the canonical domain core. Generate complete tool schemas and public installed references from executable models; describe every field, source of dynamic values, authority, side effects and retry semantics.
+- Include a stable official operation documentation URL in each tool description; don't require private source access or a separate prompt to interpret a parameter.
+- Discover the live catalogue and exact selected tool definition through the host's supported MCP interface. Resolve authorized resource IDs, revisions and vocabulary; do not guess tools, parameters or grants.
+- Return safe field-specific errors and correlation IDs; distinguish validation, authorization, conflicts and uncertain effects. Reconcile uncertain writes with their original identity.
+- Prove a fresh external client can discover, call, recover and verify an authorized result without a parameter cheat sheet. See the ShoStack [MCP design](https://github.com/shoguniphicus/shostack/blob/main/skills/mcp-tool-server-design/SKILL.md) and [tool discovery](https://github.com/shoguniphicus/shostack/blob/main/skills/mcp-tool-discovery/SKILL.md) skills.
+
 ## Truth labels
 "Implemented" ≠ "Tested" ≠ "Merged" ≠ "Deployed". Do not report predictions as results, nor a passing unit test as a passed target-runtime smoke test.
 

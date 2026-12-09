@@ -27,7 +27,7 @@ Make system behaviour explicit enough that humans, services and agents can coord
 1. Identify the bounded responsibility and its owner.
 2. Define stable identities and versioning rules.
 3. Define allowed states and transitions.
-4. Define input/output schema and error semantics.
+4. Define executable input/output models, field meanings and error semantics once. Derive external schema and installed documentation projections from that contract; explain contextual discovery and replay. For MCP, follow [tool-server design](../mcp-tool-server-design/SKILL.md) and [tool discovery](../mcp-tool-discovery/SKILL.md).
 5. Define permissions/capabilities separately from implementation convenience.
 6. Define idempotency/dedup behaviour for repeat calls.
 7. Freeze contract fixtures or tests at integration boundaries.
@@ -55,7 +55,8 @@ A caller can determine:
 - hidden policy constants inside prompts;
 - free-form statuses with no transition contract;
 - public surfaces that expose internal fields because they already exist;
-- two services both claiming schema authority.
+- two services both claiming schema authority;
+- advertised schemas accepting inputs the authoritative validator rejects without a field-specific diagnostic.
 
 ## Deep-dive heuristics
 

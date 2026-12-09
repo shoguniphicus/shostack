@@ -14,6 +14,17 @@
 - Version negotiation and unknown inputs:
 - Redacted or private fields:
 
+## External agent / MCP projection (if applicable)
+- Canonical operation identity and wire names / compatibility aliases:
+- Executable input/output models and generated projections:
+- Intent, side effects, field meanings, and required authority:
+- Static constraints vs live contextual values; authorized discovery operations:
+- Supported MCP protocol versions, catalogue pagination and change/refresh behavior:
+- Installed official operation documentation URL and generated contract version/digest:
+- Safe error codes, field diagnostics, correlation and outcome semantics:
+- Host-facing schema and textual fallback compatibility:
+- Fresh-client evaluation without private source or hidden setup instructions:
+
 ## Reliability
 - Idempotency scope and duplicate calls:
 - Timeout-after-submit and reconciliation:
@@ -28,6 +39,8 @@
 | Duplicate | [input] | No unintended duplicate effect | [test] |
 | Timeout/stale | [input] | Explicit error or recovery | [test] |
 | Compatibility | [input] | [outcome] | [test] |
+| MCP schema drift (if applicable) | [emitted vs executable vs docs] | Same contract or explicit incompatibility | [test] |
+| MCP discovery and repair (if applicable) | [fresh client + invalid input] | Discovers target, corrects field, verifies effect | [test] |
 
 ## Changes
 - Who approves?

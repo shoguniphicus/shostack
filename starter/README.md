@@ -14,6 +14,8 @@ Start upstream with [ShoStack / Idea-to-SaaS](idea-to-saas/README.md): a guided 
 4. When changing an integration, create the owner-approved contract using [boundary-contract.md](templates/boundary-contract.md).
 5. Before claiming completion, fill in [release-evidence.md](templates/release-evidence.md) with **actual** commands and outcomes.
 
+For MCP integrations, apply [MCP tool-server design](../skills/mcp-tool-server-design/SKILL.md) and [MCP tool discovery](../skills/mcp-tool-discovery/SKILL.md). The boundary template includes an optional MCP projection and discovery acceptance section. Test the actual host-facing schema and an unfamiliar agent's recovery, not just an SDK fixture.
+
 Keep source-specific commands and private architecture in the target project, not this public repository.
 
 ## Starter request to a coding agent

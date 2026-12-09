@@ -58,3 +58,7 @@ A coding agent that knows nothing about Sho should be able to read one `SKILL.md
 ## Upstream discovery
 
 [Idea-to-SaaS discovery](idea-to-saas-discovery/SKILL.md) turns a raw founder idea into revisable, evidence-aware product intent through the [Rites of Passage](../docs/RITES-OF-PASSAGE.md). The [starter pack](../starter/idea-to-saas/README.md) provides a private workspace for the interview. Maturity remains **candidate** until behavioral evaluation proves the packaged interviewer.
+
+## Agent integration contracts
+
+Use [MCP tool-server design](mcp-tool-server-design/SKILL.md) for model-derived, self-describing tools, deployed documentation links and actionable diagnostics. Use [MCP tool discovery](mcp-tool-discovery/SKILL.md) for the server/host discovery lifecycle, progressive schema loading, authorized target selection and independent client acceptance. A fresh agent should not need access to the private codebase. Discovery packaging remains **candidate** until independently exercised.
