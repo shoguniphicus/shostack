@@ -79,6 +79,13 @@ The second deep dive sharpened the recurring loop into:
 | [Next.js operator dashboards](skills/nextjs-operator-dashboards/SKILL.md) | candidate | Responsive operational UI over expensive or partially fresh data |
 | [Environment fidelity & local automation](skills/environment-fidelity-local-automation/SKILL.md) | core | Run, test and guard work where it actually executes |
 
+### MCP implementation and discovery references
+
+- [Detailed MCP engineering standard](docs/MCP-ENGINEERING-STANDARD.md) — operation boundaries, executable contracts, field/result semantics, official installed references, actionable errors, authorization and durable outcomes.
+- [Detailed MCP discovery engineering guide](docs/MCP-DISCOVERY-ENGINEERING.md) — protocol versions, server catalogue, host-side selection, dynamic values, paging, scoped caching, recovery and independent evaluation.
+- [MCP adoption and audit template](starter/templates/mcp-adoption-audit.md) — operation inventory, per-field parity, client compatibility, test matrix and release evidence.
+- [Synthetic tool definition and schema fixtures](starter/mcp/README.md) — generic examples and boundary cases, not a deployed service or runtime benchmark.
+
 See [Implementation environments](docs/TECHNICAL-STACK.md) for a deliberately broad technology inventory.
 
 ## Evidence without disclosure
