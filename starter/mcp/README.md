@@ -5,6 +5,7 @@ This is an invented, isolated equipment-booking example for exercising the ShoSt
 Files:
 - [tool-definition.json](tool-definition.json): a complete synthetic tool definition with input and success-output schema.
 - [schema-cases.json](schema-cases.json): positive/negative static fixtures, including whitespace in an operation key and incorrect omitted/null/type assumptions.
+- [check-fixtures.py](check-fixtures.py): offline JSON Schema 2020-12 checker for these illustrative fixtures (requires Python and the jsonschema package).
 
 ## 1. Discover the right operation and target
 
@@ -39,6 +40,15 @@ Use the supported version's MCP tool error result (isError true with actionable 
 Use a standards-compliant validator that supports the declared JSON Schema dialect. Validate the tool's input and output schemas themselves first. For every valid fixture assert acceptance; for every invalid fixture assert rejection and the relevant rule/field, allowing additional applicable errors. No fixture asserts a live resource exists. All strings are synthetic.
 
 The example uses both explicit min/max length and a pattern so the constraints are visible and independently testable. It also distinguishes omission of optional purpose (valid) from explicit null (invalid). Test exact JSON types without coercion; the adopting project's executable model and generated projection must agree. For tools with real custom format constraints, enable format checks or explicit model validation as appropriate.
+
+From the repository root, in a suitable isolated Python environment with the optional dependency installed:
+
+```sh
+python -m pip install jsonschema==4.26.0
+python starter/mcp/check-fixtures.py
+```
+
+The checker validates both schemas, tests every positive/negative fixture and checks the declared error rule/field. The dependency is explicit; the checker itself performs no network calls or mutations. On 9 December 2026 all 19 fixtures passed with jsonschema 4.26.0. This verifies the synthetic static examples only; it does not validate a deployed MCP tool or the full protocol envelope.
 
 ## 5. Runtime scenarios the fixtures do not prove
 
