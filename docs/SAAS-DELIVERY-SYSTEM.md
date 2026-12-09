@@ -20,6 +20,8 @@ Building software with AI involves more than asking for code. Existing systems h
 | 8. Deliver | What was merged, deployed and still unverified? | Exact source ref, runtime evidence if available, handoff |
 | 9. Compound | Which repeated problem should become a reusable check? | A skill, guard, fixture or documented invariant |
 
+For MCP/API boundaries, the contract is executable: the installed tool schema, validation, official reference and error semantics must agree. A fresh external agent must discover and correctly use the authorized capability without privileged source access. Use [MCP tool-server design](../skills/mcp-tool-server-design/SKILL.md) and [MCP tool discovery](../skills/mcp-tool-discovery/SKILL.md) for this gate.
+
 A small copy change should not inherit the same ceremony as a destructive migration. Increase the verification and approval depth as authority and blast radius increase.
 
 ## A coding-agent task request
