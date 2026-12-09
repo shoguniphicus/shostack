@@ -10,7 +10,8 @@ ShoStack records **evidence-backed engineering skills**. Treat it as an operatin
 4. `docs/RITES-OF-PASSAGE.md` and `docs/FOUNDER-STEERING-PATTERNS.md` for discovery/product-shaping work
 5. `docs/SAAS-DELIVERY-SYSTEM.md` when presenting the working harness
 6. the relevant `skills/<name>/SKILL.md`
-7. the newest relevant file under `docs/working/`
+7. for MCP server/host/integration work, [MCP engineering standard](docs/MCP-ENGINEERING-STANDARD.md), [discovery engineering guide](docs/MCP-DISCOVERY-ENGINEERING.md) and the [adoption audit](starter/templates/mcp-adoption-audit.md)
+8. the newest relevant file under `docs/working/`
 
 ## Working rule
 
