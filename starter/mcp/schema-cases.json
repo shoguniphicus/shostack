@@ -1,0 +1,224 @@
+{
+  "status": "synthetic illustrative fixtures, not observed service behavior",
+  "valid_inputs": [
+    {
+      "id": "V01",
+      "input": {
+        "slot_id": "slot-example-01",
+        "expected_revision": 4,
+        "request_key": "op_0123456789abcdef",
+        "purpose": "Calibrate the test instrument"
+      }
+    },
+    {
+      "id": "V02",
+      "input": {
+        "slot_id": "slot-example-01",
+        "expected_revision": 4,
+        "request_key": "op_0123456789abcdef"
+      }
+    },
+    {
+      "id": "V03",
+      "input": {
+        "slot_id": "slot-example-01",
+        "expected_revision": 2147483647,
+        "request_key": "op_0123456789abcdef",
+        "purpose": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    }
+  ],
+  "invalid_inputs": [
+    {
+      "id": "I01",
+      "label": "missing-key",
+      "input": {
+        "slot_id": "slot-example-01",
+        "expected_revision": 4,
+        "purpose": "Calibrate the test instrument"
+      },
+      "expected_invalid_rule": "required",
+      "expected_field": "request_key"
+    },
+    {
+      "id": "I02",
+      "label": "prose-as-key",
+      "input": {
+        "slot_id": "slot-example-01",
+        "expected_revision": 4,
+        "request_key": "Please reserve this slot",
+        "purpose": "Calibrate the test instrument"
+      },
+      "expected_invalid_rule": "pattern",
+      "expected_field": "request_key"
+    },
+    {
+      "id": "I03",
+      "label": "short-key",
+      "input": {
+        "slot_id": "slot-example-01",
+        "expected_revision": 4,
+        "request_key": "op_0123456789abcde",
+        "purpose": "Calibrate the test instrument"
+      },
+      "expected_invalid_rule": "minLength",
+      "expected_field": "request_key"
+    },
+    {
+      "id": "I04",
+      "label": "long-key",
+      "input": {
+        "slot_id": "slot-example-01",
+        "expected_revision": 4,
+        "request_key": "op_0123456789abcdef0",
+        "purpose": "Calibrate the test instrument"
+      },
+      "expected_invalid_rule": "maxLength",
+      "expected_field": "request_key"
+    },
+    {
+      "id": "I05",
+      "label": "same-length-space",
+      "input": {
+        "slot_id": "slot-example-01",
+        "expected_revision": 4,
+        "request_key": "op_0123456789abcde ",
+        "purpose": "Calibrate the test instrument"
+      },
+      "expected_invalid_rule": "pattern",
+      "expected_field": "request_key"
+    },
+    {
+      "id": "I06",
+      "label": "same-length-uppercase",
+      "input": {
+        "slot_id": "slot-example-01",
+        "expected_revision": 4,
+        "request_key": "op_0123456789abcdeF",
+        "purpose": "Calibrate the test instrument"
+      },
+      "expected_invalid_rule": "pattern",
+      "expected_field": "request_key"
+    },
+    {
+      "id": "I07",
+      "label": "revision-as-string",
+      "input": {
+        "slot_id": "slot-example-01",
+        "expected_revision": "4",
+        "request_key": "op_0123456789abcdef",
+        "purpose": "Calibrate the test instrument"
+      },
+      "expected_invalid_rule": "type",
+      "expected_field": "expected_revision"
+    },
+    {
+      "id": "I08",
+      "label": "zero-revision",
+      "input": {
+        "slot_id": "slot-example-01",
+        "expected_revision": 0,
+        "request_key": "op_0123456789abcdef",
+        "purpose": "Calibrate the test instrument"
+      },
+      "expected_invalid_rule": "minimum",
+      "expected_field": "expected_revision"
+    },
+    {
+      "id": "I09",
+      "label": "explicit-null-purpose",
+      "input": {
+        "slot_id": "slot-example-01",
+        "expected_revision": 4,
+        "request_key": "op_0123456789abcdef",
+        "purpose": null
+      },
+      "expected_invalid_rule": "type",
+      "expected_field": "purpose"
+    },
+    {
+      "id": "I10",
+      "label": "too-long-purpose",
+      "input": {
+        "slot_id": "slot-example-01",
+        "expected_revision": 4,
+        "request_key": "op_0123456789abcdef",
+        "purpose": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "expected_invalid_rule": "maxLength",
+      "expected_field": "purpose"
+    },
+    {
+      "id": "I11",
+      "label": "invented-field",
+      "input": {
+        "slot_id": "slot-example-01",
+        "expected_revision": 4,
+        "request_key": "op_0123456789abcdef",
+        "purpose": "Calibrate the test instrument",
+        "admin": true
+      },
+      "expected_invalid_rule": "additionalProperties",
+      "expected_field": "admin"
+    },
+    {
+      "id": "I12",
+      "label": "empty-slot",
+      "input": {
+        "slot_id": "",
+        "expected_revision": 4,
+        "request_key": "op_0123456789abcdef",
+        "purpose": "Calibrate the test instrument"
+      },
+      "expected_invalid_rule": "minLength",
+      "expected_field": "slot_id"
+    },
+    {
+      "id": "I13",
+      "label": "boolean-revision",
+      "input": {
+        "slot_id": "slot-example-01",
+        "expected_revision": true,
+        "request_key": "op_0123456789abcdef",
+        "purpose": "Calibrate the test instrument"
+      },
+      "expected_invalid_rule": "type",
+      "expected_field": "expected_revision"
+    }
+  ],
+  "valid_outputs": [
+    {
+      "id": "O01",
+      "output": {
+        "reservation_id": "reservation-example-01",
+        "slot_id": "slot-example-01",
+        "revision": 1,
+        "receipt_id": "receipt-example-01",
+        "status": "committed"
+      }
+    }
+  ],
+  "invalid_outputs": [
+    {
+      "id": "O02",
+      "output": {
+        "reservation_id": "reservation-example-01",
+        "slot_id": "slot-example-01",
+        "revision": 1,
+        "status": "committed"
+      },
+      "expected_invalid_rule": "required"
+    },
+    {
+      "id": "O03",
+      "output": {
+        "reservation_id": "reservation-example-01",
+        "slot_id": "slot-example-01",
+        "revision": 1,
+        "receipt_id": "receipt-example-01",
+        "status": "pending"
+      },
+      "expected_invalid_rule": "const"
+    }
+  ]
+}
