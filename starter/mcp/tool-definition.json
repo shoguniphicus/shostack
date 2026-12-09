@@ -1,0 +1,94 @@
+{
+  "name": "create_reservation",
+  "title": "Reserve an equipment time slot",
+  "description": "Create one equipment reservation for a currently available slot. Use list_equipment_slots to obtain a slot_id and its current revision; do not guess them. Requires an effective reservation-create grant for that equipment. This changes state: use list_equipment_slots to inspect availability without reserving. request_key identifies one logical mutation, not its business purpose; generate it according to the input schema and retain it with the same payload for uncertain replay. Success returns a reservation and durable receipt; use get_reservation for verification. Official example documentation: https://example.invalid/docs/api/create-reservation (fictional placeholder; replace with the actual installed reference).",
+  "inputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "slot_id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 80,
+        "description": "Opaque slot identifier returned by authorized list_equipment_slots; never derive it from the display label."
+      },
+      "expected_revision": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 2147483647,
+        "description": "Exact slot revision returned with slot_id. A stale revision is a conflict, not authorization to choose another slot."
+      },
+      "request_key": {
+        "type": "string",
+        "minLength": 19,
+        "maxLength": 19,
+        "pattern": "^op_[a-z0-9]{16}$",
+        "description": "Client-generated logical mutation identifier: op_ followed by 16 lowercase ASCII letters or digits. Not the user's purpose. Use a unique key for a new reservation; retain original key and identical payload for uncertain replay. This format is specific to this fictional service.",
+        "examples": [
+          "op_0123456789abcdef"
+        ]
+      },
+      "purpose": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 120,
+        "description": "Optional user-supplied reason for reservation; omit if not provided. Whitespace inside the text is allowed; do not put it in request_key."
+      }
+    },
+    "required": [
+      "slot_id",
+      "expected_revision",
+      "request_key"
+    ]
+  },
+  "outputSchema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "reservation_id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 80,
+        "description": "Durable reservation identifier for get_reservation."
+      },
+      "slot_id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 80,
+        "description": "Exact reserved slot."
+      },
+      "revision": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 2147483647,
+        "description": "Committed reservation revision."
+      },
+      "receipt_id": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 80,
+        "description": "Durable operation receipt. Same logical replay returns the original receipt."
+      },
+      "status": {
+        "type": "string",
+        "const": "committed",
+        "description": "This reservation has committed in the example domain; it is not proof of unrelated approvals."
+      }
+    },
+    "required": [
+      "reservation_id",
+      "slot_id",
+      "revision",
+      "receipt_id",
+      "status"
+    ]
+  },
+  "annotations": {
+    "readOnlyHint": false,
+    "destructiveHint": false,
+    "idempotentHint": true,
+    "openWorldHint": false
+  }
+}

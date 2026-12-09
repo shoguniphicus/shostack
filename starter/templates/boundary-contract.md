@@ -15,6 +15,8 @@
 - Redacted or private fields:
 
 ## External agent / MCP projection (if applicable)
+
+Use the [detailed MCP adoption and audit template](mcp-adoption-audit.md) for a new or substantially changed integration.
 - Canonical operation identity and wire names / compatibility aliases:
 - Executable input/output models and generated projections:
 - Intent, side effects, field meanings, and required authority:

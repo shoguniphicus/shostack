@@ -10,6 +10,8 @@ maturity: candidate
 
 Enable an unfamiliar agent to locate, select, understand and use the right capability in a deployed MCP service without private source access, hard-coded tool inventories or unnecessary operator intervention. Discovery should reduce context and mistakes, not weaken authority.
 
+**Implementation reference:** [MCP discovery engineering](../../docs/MCP-DISCOVERY-ENGINEERING.md), [adoption and audit template](../../starter/templates/mcp-adoption-audit.md). Use the detailed guide for version-compatible lifecycle, server catalogue, host selection, caching and evaluation.
+
 ## Use when
 
 - onboarding an agent to an MCP server;
@@ -37,7 +39,7 @@ A connected server may have no granted tools or no eligible resources. That is a
 ## Procedure — server side
 
 1. Start from an intent-oriented operation inventory: useful business actions, read/write effects, stable names, alternatives, compatible aliases and permission boundary. Do not expose every internal method just because it exists.
-2. Implement the supported MCP protocol correctly. Use the protocol's required connection/discovery flow and capability declaration. For handshake-era clients, negotiate with `initialize` and complete initialization; newer protocol versions have different discovery/lifecycle requirements. Pin and test supported versions rather than assuming one lifecycle for every host.
+2. Implement the supported MCP protocol correctly. Use the protocol's required connection/discovery flow and capability declaration. For 2025-11-25 handshake-era clients, negotiate with `initialize` and complete initialization; for 2026-07-28 stateless servers, support `server/discover` and required per-request version metadata. Follow the exact supported version's lifecycle and transport rules. Pin and test supported versions rather than assuming one lifecycle for every host.
 3. Implement standard `tools/list` and `tools/call` for supported clients. Return the authorized available tool set in deterministic order, following the protocol's authorization and pagination semantics; an opaque cursor is scoped to its valid catalogue context, not a privilege token. A list may change with grants or deployment, not because the agent called an unrelated tool or selected an implicit workspace.
 4. Advertise complete model-derived definitions and concise intent descriptions. Include the official operation documentation URL in ordinary text, with machine-readable schemas and examples there. See [MCP tool-server design](../mcp-tool-server-design/SKILL.md).
 5. Provide discovery of actual resources and permitted contextual values through bounded, authorized read operations. Return stable opaque IDs, display labels, current version/status, applicable scope and a clear next action. Use existing list/search/get primitives rather than adding a generic introspection tool for each entity.
@@ -115,4 +117,4 @@ Run actual MCP client/host tests and negative handler cases, not just generated 
 
 A real external-agent contract failure exposed the need to combine schema accuracy, field semantics, official references and self-service recovery. A source-level remediation candidate and independently defined acceptance checks support this procedure; the packaged end-to-end discovery method remains candidate until independent deployed-client evaluation is observed. No source-product implementation or private identifiers are published.
 
-Protocol references: [MCP tools, 2025-11-25](https://modelcontextprotocol.io/specification/2025-11-25/server/tools), [handshake-era lifecycle](https://modelcontextprotocol.io/specification/2025-11-25/basic/lifecycle), [MCP tools, 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28/server/tools). Use the supported version's normative requirements; the above is ShoStack engineering guidance, not a new MCP specification.
+Protocol references: [MCP tools, 2025-11-25](https://modelcontextprotocol.io/specification/2025-11-25/server/tools), [handshake-era lifecycle](https://modelcontextprotocol.io/specification/2025-11-25/basic/lifecycle), [MCP tools, 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28/server/tools), [modern server discovery](https://modelcontextprotocol.io/specification/2026-07-28/server/discover), [modern caching](https://modelcontextprotocol.io/specification/2026-07-28/server/utilities/caching). Use the supported version's normative requirements; the above is ShoStack engineering guidance, not a new MCP specification.
