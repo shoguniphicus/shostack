@@ -55,6 +55,10 @@ A coding agent that knows nothing about Sho should be able to read one `SKILL.md
 
 [SaaS delivery discipline](saas-delivery-discipline/SKILL.md) links existing methods into a full product change lifecycle. This newly packaged starter is a **candidate**, not a benchmarked commercial tool. Start with [the public templates](../starter/README.md).
 
+## Knowledge continuity
+
+[Knowledge-driven development](knowledge-driven-development/SKILL.md) requires a live authenticated knowledge MCP (reference provider: Singular Harness) and connects retrieval, verified implementation, durable learning and recoverable handovers across agent sessions and parallel workstreams. Check the activation gate before work; read-only or disconnected runs cannot complete the full cycle. Use the [continuity checkpoint](../starter/templates/knowledge-continuity-checkpoint.md) in the authorized private project. Its maturity is **candidate**; comparative agent effectiveness requires independent evaluation.
+
 ## Upstream discovery
 
 [Idea-to-SaaS discovery](idea-to-saas-discovery/SKILL.md) turns a raw founder idea into revisable, evidence-aware product intent through the [Rites of Passage](../docs/RITES-OF-PASSAGE.md). The [starter pack](../starter/idea-to-saas/README.md) provides a private workspace for the interview. Maturity remains **candidate** until behavioral evaluation proves the packaged interviewer.
