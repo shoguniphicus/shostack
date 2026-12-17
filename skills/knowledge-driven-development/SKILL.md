@@ -17,7 +17,7 @@ Make understanding and productive work accumulate together. A later agent should
 - Coordinating independent workstreams, integrating their results or changing agents/providers.
 - Learning from a repeated failure, a material clarification or a disputed requirement.
 
-For an isolated, self-contained task with no material history, do not require a knowledge-service round trip merely to follow this skill.
+For an isolated, self-contained task with no material history, use ordinary development skills instead. Do not invoke this skill while bypassing its required connection.
 
 ## Core rule
 
@@ -25,11 +25,30 @@ For an isolated, self-contained task with no material history, do not require a 
 
 Use [working-doc-driven development](../working-doc-driven-development/SKILL.md) for the evolving task record, [compound engineering](../compound-engineering/SKILL.md) to encode repeated lessons into reusable capability, and [SaaS delivery discipline](../saas-delivery-discipline/SKILL.md) for product delivery. This skill connects their outputs across sessions and workstreams; it does not create another implementation or approval system.
 
+## Required connection — activation gate
+
+**A live, authenticated knowledge MCP connection is mandatory.** Singular Harness MCP is the reference provider. The full skill requires authorized scoped retrieval, exact revision/evidence reads, knowledge preservation and verified readback. Installing or reading this skill does not connect a service or grant access. A compatible knowledge MCP may be used only when explicitly selected and demonstrated to support the same required operations; a generic search connector is not equivalent.
+
+Before doing knowledge-driven development:
+
+1. Connect the knowledge MCP through the agent host's supported connection flow, with explicit operator authorization. Discover the actual exposed tools using [MCP tool discovery](../mcp-tool-discovery/SKILL.md). Check the trusted connection identity and current server capabilities; do not guess tool names, pass credentials through chat, or treat a listed plugin as a working connection.
+2. Resolve the intended project to its exact authorized workspace. Use the project's existing workspace mapping; if absent or ambiguous, obtain the mapping from the operator. Never silently select another workspace or broaden its grants.
+3. Check both live grants and callable operations for scoped search, exact record/revision read, authorized save/revise, and receipt/readback. Require historical/governing resolution for authority-sensitive work and artifact integrity/recovery operations when the project depends on them. Perform a real scoped read before declaring the connection ready. Do not create a dummy record or claim an unexercised write path works merely to test connectivity.
+4. For GitHub-hosted projects, use the authorized GitHub MCP for remote repository, branch, issue and PR operations in a hosted agent. A verified local Git checkout may support source inspection, implementation and tests; neither repository access nor the knowledge connection replaces the other. Confirm the actual repository identity and permissions needed for the task.
+5. Record the activation state in the private checkpoint. Recheck on session/workspace changes, permission failures, outages or material decisions that depend on current authority. The full cycle is not complete until the authorized save/revision and readback succeed, or an explicitly recorded no-change reconciliation establishes there is nothing durable to preserve.
+
+| State | Required behavior |
+| --- | --- |
+| Ready | Live authorized workspace read succeeded; required callable operations and grants are available. Proceed within those boundaries. |
+| Read-only | Retrieve and inspect evidence; do not claim full skill execution, save or cumulative learning completion. Obtain authorized write capability for the full cycle. |
+| Blocked | Connection absent, disconnected, wrong workspace, failed identity/read check or material operation missing. Request connection or authorized remediation before using this skill for the affected work. Do not silently substitute chat memory, local notes, a different workspace or another connector. |
+| Interrupted | A previously working connection fails mid-task. Preserve a clearly labeled local pending checkpoint, reconcile uncertain writes with their original request identity, and resume the MCP-dependent steps only after a successful recheck. Safe unrelated repository-only work is separate and must be reported as degraded, not a completed knowledge-driven cycle. |
+
 ## Procedure
 
 ### 1. Recover the working context
 
-- Discover the authorized knowledge-service capabilities and the exact project workspace; verify its identity, grants and callable operations. Read local agent instructions, the latest applicable handover, current source ref, open work, tests and deployed behavior when relevant.
+- Pass the required MCP activation gate above and recover the exact project workspace; verify its identity, grants and callable operations. Read local agent instructions, the latest applicable handover, current source ref, open work, tests and deployed behavior when relevant.
 - Retrieve requirements, decisions, prior discoveries, rejected alternatives and unresolved questions relevant to the task. Decompose compound questions into subject, policy, exception, time, identity and authority; follow up on missing facets instead of assuming the first search is complete.
 - Read the actual records or source passages with revision and scope. Distinguish ordinary observations, operator instructions, inferred hypotheses, proposals and formally approved governing decisions. Resolve governing questions with their applicable scope, effective time and knowledge cutoff where supported.
 - Reconcile knowledge with actual implementation. Source control owns code and commit history; executed evidence establishes test/runtime outcomes; the authorized knowledge system preserves institutional context and decisions. If sources disagree, identify the discrepancy and relevant revisions; do not silently choose by recency or relevance.
@@ -70,16 +89,17 @@ Use [working-doc-driven development](../working-doc-driven-development/SKILL.md)
 
 - No silent workspace substitution, privilege escalation, approval, merge, release or destructive operation. Obtain the appropriate authorization.
 - Do not conflate saved assertions with governing truth, relevance with correctness, or source preservation with indexing, approval, successful execution or deployment.
-- A knowledge outage is visible: continue only with authorized, verifiable evidence and safe scope; withhold authority-sensitive action if necessary. Never claim a write succeeded without a receipt/readback.
+- A live knowledge MCP is required, not an optional convenience. A blocked or interrupted activation cannot be reported as a completed skill run. Continue separate safe repository-only work only within authorized scope and label it degraded; withhold authority-sensitive action. Never claim a write succeeded without a receipt/readback.
 - Keep private evidence, identifiers, credentials, source-specific commands and domain details out of public skills. Never contaminate real business knowledge with synthetic test facts.
 - Do not weaken original regression expectations to fit the candidate, and do not turn the developer's own test run into independent evaluation.
 
 ## Verification
 
-A reviewer can identify the workspace and baseline, trace each material requirement to evidence and authority, inspect actual changes and test outcomes, distinguish blocked from failed checks, and recover the exact source and latest handover without the earlier conversation. For parallel work, verify both baselines and the combined interaction suite. For institutional-learning claims, demonstrate continuity on later tasks and report comparative results only when independently measured.
+A reviewer can identify the actual connected MCP, activation state, successful scoped read, granted and callable operations, workspace and baseline, trace each material requirement to evidence and authority, inspect actual changes and test outcomes, distinguish blocked from failed checks, and recover the exact source and latest handover without the earlier conversation. For parallel work, verify both baselines and the combined interaction suite. For institutional-learning claims, demonstrate continuity on later tasks and report comparative results only when independently measured.
 
 ## Anti-patterns
 
+- Treating a skill file, installed plugin, advertised capability, chat memory or local note as proof of a working authorized MCP connection.
 - Asking the operator to repeat a settled decision rather than recovering its provenance.
 - Retrieving everything once and declaring context complete; using an unrelated resolved claim as the requested rule.
 - Automatically promoting each saved note, agent inference or correction to organizational policy.

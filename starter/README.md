@@ -18,7 +18,7 @@ For MCP integrations, apply [MCP tool-server design](../skills/mcp-tool-server-d
 
 Keep source-specific commands and private architecture in the target project, not this public repository.
 
-For multi-session work using a durable knowledge service, apply [knowledge-driven development](../skills/knowledge-driven-development/SKILL.md) and extend the working record with the [knowledge continuity checkpoint](templates/knowledge-continuity-checkpoint.md). The checkpoint preserves evidence, authority, revisions, workstream baselines and recovery results, not a second source of truth.
+For multi-session work, explicitly connect and authorize the project knowledge MCP (Singular Harness is the reference provider), check workspace mapping, live operations and grants, and apply [knowledge-driven development](../skills/knowledge-driven-development/SKILL.md) and extend the working record with the [knowledge continuity checkpoint](templates/knowledge-continuity-checkpoint.md). The checkpoint preserves activation state, evidence, authority, revisions, workstream baselines and recovery results, not a second source of truth. The full skill requires live authorized retrieval and verified preservation; an unavailable or read-only MCP blocks full completion. Use ordinary development skills for separate safe repository-only work.
 
 ## Starter request to a coding agent
 

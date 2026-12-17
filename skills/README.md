@@ -57,7 +57,7 @@ A coding agent that knows nothing about Sho should be able to read one `SKILL.md
 
 ## Knowledge continuity
 
-[Knowledge-driven development](knowledge-driven-development/SKILL.md) connects retrieval, verified implementation, durable learning and recoverable handovers across agent sessions and parallel workstreams. Use the [continuity checkpoint](../starter/templates/knowledge-continuity-checkpoint.md) in the authorized private project. Its maturity is **candidate**; comparative agent effectiveness requires independent evaluation.
+[Knowledge-driven development](knowledge-driven-development/SKILL.md) requires a live authenticated knowledge MCP (reference provider: Singular Harness) and connects retrieval, verified implementation, durable learning and recoverable handovers across agent sessions and parallel workstreams. Check the activation gate before work; read-only or disconnected runs cannot complete the full cycle. Use the [continuity checkpoint](../starter/templates/knowledge-continuity-checkpoint.md) in the authorized private project. Its maturity is **candidate**; comparative agent effectiveness requires independent evaluation.
 
 ## Upstream discovery
 

@@ -2,6 +2,17 @@
 
 Use privately in the target project. Extend the existing [working record](working-record.md) and [release evidence](release-evidence.md); do not duplicate them. Link exact evidence only within its authorized scope. Never fill gaps with invented values.
 
+## Required MCP activation (before work)
+
+- Connected knowledge MCP provider (reference: Singular Harness) and trusted connection identity:
+- Exact authorized workspace mapping and successful scoped read evidence:
+- Required callable operations and current grants (search, exact read, authorized save/revise, readback; governing/history or artifact recovery when applicable):
+- GitHub MCP / verified repository access, actual branch or source identity, and task-specific permissions:
+- Activation state: READY / READ-ONLY / BLOCKED / INTERRUPTED; missing operations or next action:
+- Recheck after interruption; pending local checkpoint and original uncertain-write request identity:
+
+A read-only or blocked run is not a completed knowledge-driven cycle. Do not record tokens, secret connection URLs or credentials. Connection and authorization are explicit operator actions; do not widen grants to make a test pass.
+
 ## Recover before work
 
 - Authorized workspace identity / capability and access check:
@@ -41,7 +52,8 @@ Use privately in the target project. Extend the existing [working record](workin
 
 - Current source / artifact reference and recovery steps:
 - Current knowledge record and revision:
-- Verified mutation/asset receipts and exact readback results:
+- Verified mutation/asset receipts and exact readback results, or verified no-change reconciliation:
+- Final MCP activation/completion status (do not claim completion while preservation is pending):
 - Outstanding decisions, known defects, limitations and next action:
 - Recovery test: fresh session identity; context permitted; exact source recovered; tests run; result:
 - Disclosure check: no private evidence in public output.
