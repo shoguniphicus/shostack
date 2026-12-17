@@ -18,6 +18,8 @@ For MCP integrations, apply [MCP tool-server design](../skills/mcp-tool-server-d
 
 Keep source-specific commands and private architecture in the target project, not this public repository.
 
+For multi-session work using a durable knowledge service, apply [knowledge-driven development](../skills/knowledge-driven-development/SKILL.md) and extend the working record with the [knowledge continuity checkpoint](templates/knowledge-continuity-checkpoint.md). The checkpoint preserves evidence, authority, revisions, workstream baselines and recovery results, not a second source of truth.
+
 ## Starter request to a coding agent
 
 ```text
