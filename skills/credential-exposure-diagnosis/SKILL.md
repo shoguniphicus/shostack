@@ -33,6 +33,12 @@ If authorized shell/database access exists, run the applicable checks and return
 
 Use the [MySQL diagnostic reference](references/mysql-diagnostics.md). Adapt queries to the detected product/version, installed capabilities and least-privilege access. Stop on permission/compatibility failures and label coverage, not elevate permissions automatically.
 
+### DayBreak-assisted use (optional)
+
+When DayBreak or another authorized source-security review capability is available, use it to establish relevant repository findings, inspect evidence, prioritize remediation and verify source-level fixes. This skill supplies the operational diagnosis procedure that complements those reviews: deployed exposure, actual network paths, database sessions, authentication evidence, potential blast radius and recovery checks. Correlate source and runtime evidence without treating either as a substitute for the other.
+
+A human operator may apply the procedure and command reference directly; an agent may execute only checks supported by its authorized tools and runtime access. DayBreak integration is not a prerequisite and no live database access or automated incident-response execution is implied by source-scanning capability. Record unsupported or unexecuted checks explicitly. Keep all private findings and incident artifacts in their approved evidence store.
+
 ### 1. Preserve evidence and triage active risk
 
 Collect UTC time, server identity, uptime, current sessions, connection counters, listener/forwarding configuration and available audit/log inventory early. Identify existing logging coverage and retention before reading historical records. Preserve relevant originals securely, record acquisition times, source, collector and hashes where appropriate, restrict access, and work from redacted extracts. Do not copy incident evidence into public repositories or model prompts.

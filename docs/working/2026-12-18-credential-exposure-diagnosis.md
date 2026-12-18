@@ -25,3 +25,7 @@ Review for disclosure safety, read-only defaults, bounded queries, explicit bloc
 - Compared feature branch against main: two commits ahead, zero behind at review time, six expected changed files only. Existing unrelated dev review was not modified.
 - Limitations: static structural checks do not establish SQL compatibility on every version or an agent's incident classification accuracy. No client database/host, real logs, live connectivity probes, destructive recovery, or synthetic deployment acceptance run was available. Treat all runtime checks as unexecuted until an authorized environment is supplied.
 - Next: independent review, controlled acceptance exercise, then promote only on real evidence. Keep public artifacts disclosure-safe and actual incident reports private.
+
+## Operator clarification — DayBreak and personal operating toolkit
+
+The operator identifies this procedure as part of the broader DayBreak security capability and wants to communicate that ShoStack skills are directly usable by him as well as by coding agents. Added a tool-agnostic, optional DayBreak source-review integration boundary to the skill. DayBreak findings inform source diagnosis; the operator/agent still requires separate authorized runtime access and evidence for live incident response. 9order portfolio PR #48 links to this review and explains the distinction. No executable integration, production access or additional live qualification is claimed. This is a documentation clarification only.
