@@ -63,6 +63,7 @@ The second deep dive sharpened the recurring loop into:
 | [Honest degradation](skills/honest-degradation/SKILL.md) | Degrade optional dependencies while protecting authoritative truth |
 | [Derived-state & cache discipline](skills/derived-state-and-cache-discipline/SKILL.md) | Keep caches/indexes disposable, versioned and visibly stale |
 | [Privacy-aware observability](skills/privacy-aware-observability/SKILL.md) | Diagnose and audit without copying secrets/private payloads |
+| [Credential exposure & database incident diagnosis](skills/credential-exposure-diagnosis/SKILL.md) | Read-only-first incident triage, network/authentication evidence, blast radius and containment verification; **candidate** |
 | [Provenance & promotion](skills/provenance-and-promotion/SKILL.md) | Preserve source identity and promote state explicitly |
 | [Compound engineering](skills/compound-engineering/SKILL.md) | Convert repeated lessons into reusable system capability |
 | [Idea-to-SaaS discovery](skills/idea-to-saas-discovery/SKILL.md) | Progressive founder-led product discovery and meaningful rites of passage; **candidate** |
