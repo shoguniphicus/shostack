@@ -17,3 +17,11 @@ Package a reusable, read-only-first diagnostic procedure for suspected secret di
 
 ## Verification pending
 Review for disclosure safety, read-only defaults, bounded queries, explicit blocked/unknown states and index links. Production validation and independent scenario execution are not claimed.
+
+## Implementation and verification
+- Added the skill, a MySQL-family diagnostic command reference, a private incident report template with 18 synthetic acceptance scenarios, and both index links.
+- Re-fetched all six changed files from the feature branch. Static checks passed: all eight required skill sections present; candidate maturity; 13 SQL statements in fenced SQL blocks begin with SELECT or SHOW; 18 unique scenario IDs; both index links present; all seven distinct local reference targets resolved; required evidence status vocabulary present.
+- Reviewed command scope and disclosure boundaries: no raw secret retrieval, full environment/process SQL dump, credential guessing, log resets, service mutation or cross-tenant tests in the diagnostic command blocks. Generic product references and synthetic examples only.
+- Compared feature branch against main: two commits ahead, zero behind at review time, six expected changed files only. Existing unrelated dev review was not modified.
+- Limitations: static structural checks do not establish SQL compatibility on every version or an agent's incident classification accuracy. No client database/host, real logs, live connectivity probes, destructive recovery, or synthetic deployment acceptance run was available. Treat all runtime checks as unexecuted until an authorized environment is supplied.
+- Next: independent review, controlled acceptance exercise, then promote only on real evidence. Keep public artifacts disclosure-safe and actual incident reports private.
