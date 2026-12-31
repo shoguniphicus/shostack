@@ -54,6 +54,7 @@ The second deep dive sharpened the recurring loop into:
 | [Contract-first boundaries](skills/contract-first-boundaries/SKILL.md) | Explicit identity, state, permissions, versions and retry semantics |
 | [Bounded reversible change](skills/bounded-reversible-change/SKILL.md) | Reduce blast radius before increasing commitment |
 | [Evidence-gated verification](skills/evidence-gated-verification/SKILL.md) | Prove the real claim on the real execution path |
+| [Integration interoperability and lifecycle verification](skills/integration-lifecycle-verification/SKILL.md) | Test fresh setup, returning users and withdrawal independently for each client. **Candidate** |
 | [Failure-oriented testing](skills/failure-oriented-testing/SKILL.md) | Design tests to kill real bug classes and bypasses |
 | [Agent-native system design](skills/agent-native-system-design/SKILL.md) | Safe machine-readable capability surfaces for AI agents |
 | [Authority & approval design](skills/authority-and-approval-design/SKILL.md) | Separate proposal, approval, execution and publication authority |

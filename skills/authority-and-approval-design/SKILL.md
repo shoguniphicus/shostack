@@ -44,6 +44,8 @@ Make it explicit who or what may decide, approve, execute, revise or publish —
 
 ## Verification
 
+After a grant changes, repeat an allowed operation and a denied one using the existing connection and a fresh attempt. Check renewal against current authority and confirm that withdrawal takes effect within the promised window.
+
 You can answer:
 
 - Who authorized this?

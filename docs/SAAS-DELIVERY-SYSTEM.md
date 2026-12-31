@@ -44,6 +44,10 @@ A small copy change should not inherit the same ceremony as a destructive migrat
 
 A typecheck is not a network smoke test. A passing mock is not production proof. A pull request is not a merge.
 
+## When an integration changes
+
+Keep a connection from the previous build and start another from scratch. Check the same user outcome and a denied action on each. Record where each client stopped, then test renewal and withdrawal. Tie the [release evidence](../starter/templates/release-evidence.md) to the artifact actually installed. If returning users succeed and setup fails, keep first use open as a release blocker for that client. Use the [candidate lifecycle skill](../skills/integration-lifecycle-verification/SKILL.md) for the full procedure.
+
 ## Get a reusable starting point
 
 [The public starter](../starter/README.md) contains an adaptable agent operating contract, working-record template, boundary-contract template and release-evidence template. These files are specifications, **not a finished executable harness**. Add project-specific checks when real incidents or requirements justify them.

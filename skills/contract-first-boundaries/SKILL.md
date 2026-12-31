@@ -42,6 +42,8 @@ Make system behaviour explicit enough that humans, services and agents can coord
 
 ## Verification
 
+Describe each supported integration by its capabilities and setup path. Try a second implementation with equivalent permissions. Compare advertised behavior, actual acceptance and safe rejection at the boundary.
+
 A caller can determine:
 
 - what it may do;

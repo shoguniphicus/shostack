@@ -18,6 +18,12 @@ An agent has five distinct questions: which service am I connected to, which ope
 
 Keep discovery reads distinct from speculative writes. Missing information is a discovery problem until authorized sources are exhausted; missing authority is an approval problem, never a prompt or API guessing exercise.
 
+### Before the first tool appears
+
+Start with both a retained connection and a clean setup. Trace service discovery, registration or configuration, consent, credential exchange, protocol initialization, listing and one scoped call. Mark stages that the returning client skipped. A failure before initialization leaves the catalogue untested. An empty list after initialization needs its own investigation under the effective grant.
+
+Use the [client evidence matrix](../starter/templates/mcp-adoption-audit.md#4-discovery-and-compatibility-inventory) to distinguish what a library validated, what the host exposed and what the user completed.
+
 ## 2. Distinguish protocol capability discovery from application discovery
 
 Use a version-compatible SDK when available. Pin supported versions and transport combinations in the project working record. Do not treat the following as one interchangeable wire protocol.

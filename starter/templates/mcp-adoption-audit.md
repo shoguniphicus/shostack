@@ -50,6 +50,24 @@ Record:
 
 Document model-visible names after any host namespacing, the mapping to real server/wire names, supported progressive search/loading, credential-scoped cache boundaries, and how a stale host refreshes without repeating a mutation. Verify both supported older and newer protocol families if the project advertises them. Do not add unsupported versions simply to fill a matrix.
 
+### Connection evidence by client
+
+Use the [lifecycle verification skill](../../skills/integration-lifecycle-verification/SKILL.md). Copy the table for each build, entry point and permission set. Give hosted apps, command-line clients, libraries and simulations separate rows. Record client versions, the registration method and whether the callback reached the actual client. Keep credentials, callback parameters and personal data out of the record.
+
+- Build / environment / entry point / effective permissions:
+- Expected operation and result / required denial:
+- Evidence reference / first failure / stages still untested / bounded support claim:
+
+Use PASS, FAIL, BLOCKED, NOT RUN or N/A with a reason. A retained session may skip setup. Record skipped steps explicitly. Split combined columns when their results differ.
+
+| Client / version / evidence type | Starting state | Setup / registration | Consent / exchange | Discovery / scoped call | Denial | Renewal / reconnect | Withdrawal | Run reference |
+|---|---|---|---|---|---|---|---|---|
+| [client] | Fresh | NOT RUN | NOT RUN | NOT RUN | NOT RUN | NOT RUN | NOT RUN | [reference] |
+| [client] | Retained across upgrade | NOT RUN | NOT RUN | NOT RUN | NOT RUN | NOT RUN | NOT RUN | [reference] |
+| [independent client] | Fresh | NOT RUN | NOT RUN | NOT RUN | NOT RUN | NOT RUN | NOT RUN | [reference] |
+
+**Fictional result.** A retained booking assistant lists available projectors. A fresh installation fails registration before consent. A library renews a test grant. Continued lookup and library renewal have evidence. Fresh onboarding is blocked and the hosted client's renewal remains untested.
+
 ## 5. Acceptance matrix
 
 Use exact executable evidence for applicable cases. Add project-specific checks for domain invariants and approvals. Record each case as passed, failed, skipped with reason, or not applicable with justification; never count a skip as a pass.
@@ -67,6 +85,15 @@ Use exact executable evidence for applicable cases. Add project-specific checks 
 | C09 | Fixed and dynamic values | Static enums match models; authorized dynamic values discovered and revalidated. |
 | C10 | Output schema | Real bounded result, text fallback, provenance/version, receipt or explicit pending/partial status. |
 | C11 | Equivalent domain effect | Equivalent authority across adapters yields equivalent invariants and receipts; distinct grants remain distinct. |
+| L01 | First connection | Clean client and grant state, required configuration only. Reach consent if applicable, discover tools, perform an allowed operation and verify a denial. |
+| L02 | Returning user | Carry the previous build's connection through the upgrade. Recheck allowed and denied operations and identify setup steps skipped. |
+| L03 | Independent implementation | Repeat the advertised flow under equivalent authority in another client. Record the actual surface and any simulated steps separately. |
+| L04 | Invalid authorization | Declined consent, wrong client, unregistered redirect, incorrect proof or wrong resource cannot yield usable access. Verify safe diagnostics. |
+| L05 | Single-use exchange | Race independent redemptions of one authorization code. Observe one successful exchange and the documented replay response. Verify final grant state. |
+| L06 | Expiry and recovery | Expired access fails. Valid renewal or reconnect restores only current access. Stale credentials follow the replay policy. No earlier write repeats. |
+| L07 | Withdrawal | Withdraw the grant during use. Check an existing session, cached discovery, a subsequent call and renewal against the promised revocation window. |
+| L08 | Registration capacity | Compete for the final registration slot with independent requests. Check durable count, bounded refusal and recovery after capacity returns. |
+| L09 | Delivery and rollback | Match installed and tested artifacts. Repeat safe first-use and retained checks with service permissions. Rehearse rollback on a disposable deployment and verify grants. |
 | D01 | Supported protocol lifecycle | Real client negotiates/uses the correct discovery and call flow for its supported version. |
 | D02 | Complete listing | Correct operation discovered beyond first page; deterministic unchanged ordering. |
 | D03 | Bad/repeated/expired cursor | Bounded recovery; no loop or false claim of complete discovery. |
