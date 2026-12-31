@@ -61,6 +61,8 @@ A coding agent that knows nothing about Sho should be able to read one `SKILL.md
 
 ## Agent integration contracts
 
+Use [integration interoperability and lifecycle verification](integration-lifecycle-verification/SKILL.md) to separate first use, continued access, renewal and withdrawal across clients. This **candidate** skill applies to MCP and other integrations.
+
 Use [MCP tool-server design](mcp-tool-server-design/SKILL.md) for model-derived, self-describing tools, deployed documentation links and actionable diagnostics. Use [MCP tool discovery](mcp-tool-discovery/SKILL.md) for the server/host discovery lifecycle, progressive schema loading, authorized target selection and independent client acceptance. A fresh agent should not need access to the private codebase. Discovery packaging remains **candidate** until independently exercised.
 
 For implementation-level detail, follow the [MCP engineering standard](../docs/MCP-ENGINEERING-STANDARD.md) and [MCP discovery engineering guide](../docs/MCP-DISCOVERY-ENGINEERING.md). Use the [adoption and audit template](../starter/templates/mcp-adoption-audit.md) for real integration evidence and the [synthetic fixture](../starter/mcp/README.md) for an example contract.

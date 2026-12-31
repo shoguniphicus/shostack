@@ -44,6 +44,8 @@ Keep enough telemetry to explain what happened without turning logs or audits in
 
 ## Verification
 
+For failed connections, locate the first failing stage from a safe outcome and an opaque correlation reference. Inspect logs, traces and support exports for leaked credentials, authorization codes, callback parameters and personal data.
+
 Use sentinel secrets and assert they do not appear in:
 
 - audit records;

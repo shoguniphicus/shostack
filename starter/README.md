@@ -31,6 +31,8 @@ deployed. Never claim an unobserved state.
 
 ## Prove usefulness before adding complexity
 
+For integrations, use the [candidate verification skill](../skills/integration-lifecycle-verification/SKILL.md) and the [client matrix](templates/mcp-adoption-audit.md#4-discovery-and-compatibility-inventory) to check fresh and retained connections independently.
+
 Test the starter against a disposable app with one broken API contract and one repeat-call problem. Record what the agent catches, what it misses and the actual test results. Add executable checks only after concrete failure modes justify them.
 
 Read [the delivery loop](../docs/SAAS-DELIVERY-SYSTEM.md) and [disclosure policy](../docs/DISCLOSURE-POLICY.md).

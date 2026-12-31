@@ -41,6 +41,8 @@ Make completion claims only when the relevant execution path has actually been c
 
 ## Verification
 
+For integrations, separate [first use from continued access](../integration-lifecycle-verification/SKILL.md). Record the client and the last step actually completed. A library test cannot establish that a hosted user finished sign-in.
+
 The evidence is reproducible and names:
 
 - command/test;

@@ -191,6 +191,10 @@ Resolve caller identity from authenticated transport, never from a user-provided
 
 ## 8. Transport, schema and compatibility discipline
 
+Verify a returning connection across the change and an independent first connection through the same deployed entry point. Test a scoped operation and a denial on both. Record the actual client surface and version. A shared protocol or OAuth label alone cannot establish application compatibility.
+
+For OAuth, declare supported registration paths, client authentication methods and redirect rules. Use one validation policy per supported capability. Verify the registered redirect, client, intended resource and granted scope at the relevant steps. For public authorization-code clients, require S256 PKCE and check missing or incorrect proofs. Exercise denial, expiry, renewal and withdrawal under the deployed permissions. Keep the consent destination visible and reject mismatches without sending credentials to an untrusted address.
+
 Pin the supported protocol/SDK combinations. Implement the correct lifecycle, request metadata and result forms for each, not a hybrid. Test real HTTP ingress or stdio transport, auth, size limits, timeouts, cancellation, rate limits and proxy behavior. Avoid leaking credentials or sensitive parameters through headers, URLs, logs or tracing. For modern protocol header mirroring, use only permitted, non-sensitive fields and test header/body agreement; never mirror secrets or PII.
 
 Check both ends of schema translation. Hosts may flatten references, ignore annotations, omit defaults, narrow JSON Schema dialects or only expose text. Test the actual model-facing representation and the real handler, including old clients. If a safe representation cannot be produced, reject clearly or expose a compatible operation; do not silently widen validation.
